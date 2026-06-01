@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>User Preferences</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+    margin:0;
+    font-family:'Poppins',sans-serif;
+    background:linear-gradient(135deg,#DFF6FF,#D8F3DC);
+}
+
+header{
+    background:#0F4C81;
+    color:white;
+    text-align:center;
+    padding:25px;
+}
+
+.container{
+    width:450px;
+    margin:50px auto;
+}
+
+.card{
+    background:white;
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0px 5px 15px rgba(0,0,0,0.15);
+}
+
+h2{
+    color:#0F4C81;
+    text-align:center;
+}
+
+select{
+    width:100%;
+    padding:12px;
+    margin-top:15px;
+    border-radius:10px;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    margin-top:15px;
+    background:#0F4C81;
+    color:white;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#1E88E5;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>⚙ User Preferences</h1>
+</header>
+
+<div class="container">
+
+<div class="card">
+
+<h2>Select Your Favorite Event</h2>
+
+<select id="eventType">
+
+<option>Sports Day</option>
+
+<option>Music Festival</option>
+
+<option>Food Carnival</option>
+
+<option>Book Fair</option>
+
+<option>Art Exhibition</option>
+
+</select>
+
+<button onclick="savePreference()">
+Save Preference
+</button>
+
+<button onclick="clearPreference()">
+Clear Preferences
+</button>
+
+</div>
+
+</div>
+
+<script>
+
+window.onload=function()
+{
+
+let savedEvent=
+localStorage.getItem("favoriteEvent");
+
+if(savedEvent)
+{
+document.getElementById("eventType").value=
+savedEvent;
+}
+
+}
+
+function savePreference()
+{
+
+let selectedEvent=
+document.getElementById("eventType").value;
+
+localStorage.setItem(
+"favoriteEvent",
+selectedEvent
+);
+
+sessionStorage.setItem(
+"favoriteEvent",
+selectedEvent
+);
+
+alert("✅ Preference Saved Successfully");
+
+}
+
+function clearPreference()
+{
+
+localStorage.clear();
+
+sessionStorage.clear();
+
+alert("🗑 Preferences Cleared");
+
+}
+
+</script>
+
+</body>
+</html>

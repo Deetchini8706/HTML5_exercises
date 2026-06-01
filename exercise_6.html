@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Event Feedback</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+    margin:0;
+    font-family:'Poppins',sans-serif;
+    background:linear-gradient(135deg,#DFF6FF,#D8F3DC);
+}
+
+header{
+    background:#0F4C81;
+    color:white;
+    text-align:center;
+    padding:25px;
+}
+
+.container{
+    width:50%;
+    margin:40px auto;
+}
+
+.card{
+    background:white;
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.15);
+}
+
+h2{
+    color:#0F4C81;
+    text-align:center;
+}
+
+label{
+    font-weight:600;
+    color:#0F4C81;
+}
+
+input,select,textarea{
+    width:100%;
+    padding:12px;
+    margin-top:8px;
+    margin-bottom:15px;
+    border:1px solid #ccc;
+    border-radius:10px;
+    font-size:15px;
+}
+
+button{
+    width:100%;
+    background:#0F4C81;
+    color:white;
+    border:none;
+    padding:12px;
+    border-radius:10px;
+    cursor:pointer;
+    font-size:16px;
+}
+
+button:hover{
+    background:#1E88E5;
+}
+
+img{
+    width:200px;
+    display:block;
+    margin:auto;
+    border-radius:15px;
+    cursor:pointer;
+}
+
+#fee,#count{
+    color:#0F4C81;
+    font-weight:bold;
+    text-align:center;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>⭐ Community Event Feedback</h1>
+</header>
+
+<div class="container">
+
+<div class="card">
+
+<h2>Share Your Experience</h2>
+
+<label>📱 Phone Number</label>
+<input type="text"
+id="phone"
+placeholder="Enter 10-digit phone number"
+onblur="validatePhone()">
+
+<label>🎉 Select Event</label>
+<select onchange="showFee(this.value)">
+    <option value="">Choose Event</option>
+    <option value="100">Sports Day</option>
+    <option value="150">Music Festival</option>
+    <option value="200">Food Carnival</option>
+</select>
+
+<p id="fee"></p>
+
+<label>🖼 Double Click Image</label>
+
+<img src="https://picsum.photos/250/170"
+ondblclick="enlarge(this)"
+alt="Event Image">
+
+<br>
+
+<label>💬 Feedback</label>
+<textarea
+id="feedback"
+rows="5"
+placeholder="Enter your feedback..."
+onkeyup="countCharacters()"></textarea>
+
+<p id="count">Characters : 0</p>
+
+<button onclick="submitFeedback()">
+Submit Feedback
+</button>
+
+</div>
+
+</div>
+
+<script>
+
+function validatePhone(){
+
+let phone=document.getElementById("phone").value;
+
+if(phone.length!=10)
+{
+alert("Please enter a valid 10-digit phone number");
+}
+
+}
+
+function showFee(fee){
+
+document.getElementById("fee").innerHTML=
+"Event Fee : ₹" + fee;
+
+}
+
+function submitFeedback(){
+
+alert("Thank You! Your feedback has been submitted.");
+
+}
+
+function enlarge(img){
+
+img.style.width="350px";
+
+}
+
+function countCharacters(){
+
+let len=document.getElementById("feedback").value.length;
+
+document.getElementById("count").innerHTML=
+"Characters : " + len;
+
+}
+
+</script>
+
+</body>
+</html>

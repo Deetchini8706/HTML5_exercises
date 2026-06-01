@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nearby Events Locator</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+    margin:0;
+    font-family:'Poppins',sans-serif;
+    background:linear-gradient(135deg,#DFF6FF,#D8F3DC);
+}
+
+header{
+    background:#0F4C81;
+    color:white;
+    text-align:center;
+    padding:25px;
+}
+
+.container{
+    width:70%;
+    margin:50px auto;
+}
+
+.card{
+    background:white;
+    padding:30px;
+    border-radius:20px;
+    text-align:center;
+    box-shadow:0 5px 15px rgba(0,0,0,0.15);
+}
+
+h2{
+    color:#0F4C81;
+}
+
+button{
+    background:#0F4C81;
+    color:white;
+    border:none;
+    padding:12px 25px;
+    border-radius:10px;
+    cursor:pointer;
+    font-size:16px;
+}
+
+button:hover{
+    background:#1E88E5;
+}
+
+#location{
+    margin-top:20px;
+    font-size:18px;
+    color:#0F4C81;
+    font-weight:bold;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>📍 Find Nearby Events</h1>
+</header>
+
+<div class="container">
+
+<div class="card">
+
+<h2>Discover Events Around You</h2>
+
+<p>
+Click the button below to find your current location
+and explore nearby community events.
+</p>
+
+<button onclick="findLocation()">
+Find Nearby Events
+</button>
+
+<p id="location"></p>
+
+</div>
+
+</div>
+
+<script>
+
+function findLocation()
+{
+
+navigator.geolocation.getCurrentPosition(
+
+showPosition,
+showError,
+
+{
+enableHighAccuracy:true,
+timeout:5000,
+maximumAge:0
+}
+
+);
+
+}
+
+function showPosition(position)
+{
+
+document.getElementById("location").innerHTML=
+
+"Latitude : " +
+position.coords.latitude +
+
+"<br><br>Longitude : " +
+position.coords.longitude;
+
+}
+
+function showError(error)
+{
+
+switch(error.code)
+{
+case error.PERMISSION_DENIED:
+alert("Location permission denied.");
+break;
+
+case error.TIMEOUT:
+alert("Request timed out.");
+break;
+
+default:
+alert("Unable to retrieve location.");
+}
+
+}
+
+</script>
+
+</body>
+</html>

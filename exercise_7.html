@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Video Invite</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+    margin:0;
+    font-family:'Poppins',sans-serif;
+    background:linear-gradient(135deg,#DFF6FF,#D8F3DC);
+}
+
+header{
+    background:#0F4C81;
+    color:white;
+    text-align:center;
+    padding:25px;
+}
+
+.container{
+    width:80%;
+    margin:40px auto;
+}
+
+.card{
+    background:white;
+    padding:30px;
+    border-radius:20px;
+    text-align:center;
+    box-shadow:0px 5px 15px rgba(0,0,0,0.15);
+}
+
+video{
+    border-radius:15px;
+}
+
+#message{
+    color:#0F4C81;
+    font-weight:bold;
+    margin-top:15px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>🎥 Community Event Promo Video</h1>
+</header>
+
+<div class="container">
+
+<div class="card">
+
+<h2>Welcome to Community Connect 2026</h2>
+
+<p>
+Watch our event invitation video and discover
+exciting activities happening in your community.
+</p>
+
+<video width="600" controls oncanplay="videoReady()">
+
+<source src="promo.mp4" type="video/mp4">
+
+</video>
+
+<p id="message"></p>
+
+</div>
+
+</div>
+
+<script>
+
+function videoReady()
+{
+document.getElementById("message").innerHTML=
+"✅ Video Ready To Play";
+}
+
+window.onbeforeunload=function()
+{
+return "Your information may not be saved.";
+}
+
+</script>
+
+</body>
+</html>
